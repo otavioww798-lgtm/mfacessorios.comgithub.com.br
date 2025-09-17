@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MF Acessórios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ee4d2d;
+            --secondary: #ff7800;
+            --light-bg: #f5f5f5;
+            --dark-text: #333;
+            --light-text: #fff;
+            --gray-text: #757575;
+            --card-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light-text);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .time-display {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .editor-access {
+            position: relative;
+        }
+        
+        .editor-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--light-text);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .editor-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .editor-login {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--light-text);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+            width: 300px;
+            display: none;
+            z-index: 100;
+        }
+        
+        .editor-login h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .editor-login input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .editor-login button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light-text);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8c2hvcHBpbmd8ZW58MHx8MHx8&auto=format&fit=crop&w=1200&q=60');
+            background-size: cover;
+            background-position: center;
+            height: 250px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            color: var(--light-text);
+            text-align: center;
+        }
+        
+        .banner-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .banner-content p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .product-card {
+            background: var(--light-text);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+            font-weight: 500;
+            height: 50px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .product-description {
+            color: var(--gray-text);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .product-contact {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 10px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .product-contact p {
+            margin: 5px 0;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .editor-panel {
+            background: var(--light-text);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .editor-panel h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .image-upload {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .image-upload:hover {
+            border-color: var(--primary);
+        }
+        
+        .image-upload i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light-text);
+        }
+        
+        .btn-danger {
+            background: #ff4757;
+            color: var(--light-text);
+        }
+        
+        .btn-edit {
+            background: #ffa502;
+            color: var(--light-text);
+        }
+        
+        .products-list {
+            margin-top: 30px;
+        }
+        
+        .product-item {
+            display: flex;
+            background: var(--light-text);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+        
+        .product-item-details {
+            padding: 15px;
+            flex-grow: 1;
+        }
+        
+        .product-item-actions {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            gap: 10px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--light-text);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal-contact {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .modal-close {
+            background: var(--primary);
+            color: var(--light-text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        
+        footer {
+            background: #333;
+            color: var(--light-text);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-editor {
+            margin-top: 15px;
+        }
+        
+        .footer-editor input {
+            padding: 8px;
+            width: 300px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .footer-editor button {
+            padding: 8px 15px;
+            background: var(--primary);
+            color: var(--light-text);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray-text);
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .product-item {
+                flex-direction: column;
+            }
+            
+            .product-item img {
+                width: 100%;
+                height: 150px;
+            }
+            
+            .product-item-actions {
+                justify-content: center;
+                padding: 10px 15px 15px;
+            }
+            
+            .footer-editor input {
+                width: 200px;
+            }
+            
+            .banner {
+                height: 200px;
+            }
+            
+            .banner-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="scrollToTop()">
+            <h1>MF Acessórios</h1>
+        </div>
+        
+        <div class="time-display" id="brasilia-time">
+            Carregando horário...
+        </div>
+        
+        <div class="editor-access">
+            <button class="editor-btn">
+                <i class="fas fa-lock"></i> Acesso Editor
+            </button>
+            <div class="editor-login">
+                <h3>Acesso Restrito</h3>
+                <input type="password" id="editor-password" placeholder="Digite a senha">
+                <button id="login-btn">Acessar</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="banner">
+            <div class="banner-content">
+                <h2>MF Acessórios</h2>
+                <p>Os melhores acessórios com os melhores preços!</p>
+            </div>
+        </div>
+        
+        <h2>Nossos Produtos</h2>
+        <div class="products-grid" id="products-container">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Carregando produtos...
+            </div>
+        </div>
+        
+        <div class="editor-panel" id="editor-panel">
+            <h2>Editor de Produtos</h2>
+            
+            <div class="form-group">
+                <label for="product-title">Título do Produto</label>
+                <input type="text" id="product-title" placeholder="Nome do produto">
+            </div>
+            
+            <div class="form-group">
+                <label for="product-description">Descrição</label>
+                <textarea id="product-description" placeholder="Descrição do produto"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Imagem do Produto</label>
+                <div class="image-upload" id="image-upload">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Clique ou arraste uma imagem aqui</p>
+                    <input type="file" id="product-image" accept="image/*" style="display: none;">
+                </div>
+                <div id="image-preview"></div>
+            </div>
+            
+            <button class="btn btn-primary" id="add-product">Adicionar Produto</button>
+            
+            <div class="products-list" id="editor-products-list">
+                <h3>Gerenciar Produtos Existentes</h3>
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Carregando produtos...
+                </div>
+            </div>
+            
+            <div class="form-group" style="margin-top: 30px;">
+                <label for="edit-footer">Editar Texto do Rodapé</label>
+                <input type="text" id="edit-footer" placeholder="Editar texto do rodapé">
+                <button class="btn btn-primary" id="update-footer" style="margin-top: 10px;">Atualizar Rodapé</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <h2 id="modal-product-title"></h2>
+            <img id="modal-product-image" src="" style="max-width: 100%; border-radius: 8px; margin: 15px 0;">
+            <p id="modal-product-description"></p>
+            <div class="modal-contact">
+                <p>Para pedir este produto entre em contato:</p>
+                <p><strong>+55 82 9672-5101</strong></p>
+                <p>Chame no WhatsApp!</p>
+            </div>
+            <button class="modal-close" onclick="closeModal()">Fechar</button>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p id="footer-text">Site criado por otávioww1</p>
+        </div>
+    </footer>
+
+    <script>
+        // Configuração do JSONBin
+        const JSONBIN_BIN_ID = '66793a62ad19ca34f85d2c2d';
+        const JSONBIN_API_KEY = '$2a$10$QNX6ni.1M/XbL.AUsh.8U.FG3.3p4J7p5Y7p5Y7p5Y7p5Y7p5Y7p5Y';
+        const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos do DOM
+            const editorBtn = document.querySelector('.editor-btn');
+            const editorLogin = document.querySelector('.editor-login');
+            const editorPanel = document.getElementById('editor-panel');
+            const loginBtn = document.getElementById('login-btn');
+            const editorPassword = document.getElementById('editor-password');
+            const productsContainer = document.getElementById('products-container');
+            const editorProductsList = document.getElementById('editor-products-list');
+            const imageUpload = document.getElementById('image-upload');
+            const productImage = document.getElementById('product-image');
+            const addProductBtn = document.getElementById('add-product');
+            const updateFooterBtn = document.getElementById('update-footer');
+            const editFooterInput = document.getElementById('edit-footer');
+            const footerText = document.getElementById('footer-text');
+            const brasiliaTime = document.getElementById('brasilia-time');
+            
+            // Elementos do modal
+            const productModal = document.getElementById('product-modal');
+            const modalProductTitle = document.getElementById('modal-product-title');
+            const modalProductImage = document.getElementById('modal-product-image');
+            const modalProductDescription = document.getElementById('modal-product-description');
+            
+            // Senha do editor
+            const EDITOR_PASSWORD = 'mleditor';
+            
+            // Carregar produtos do JSONBin
+            let products = [];
+            
+            // Atualizar horário de Brasília
+            function updateBrasiliaTime() {
+                const options = { 
+                    timeZone: 'America/Sao_Paulo', 
+                    hour12: false,
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                };
+                
+                const formatter = new Intl.DateTimeFormat('pt-BR', options);
+                const parts = formatter.formatToParts(new Date());
+                
+                let day = '', month = '', year = '', hour = '', minute = '', second = '';
+                
+                for (const part of parts) {
+                    switch(part.type) {
+                        case 'day': day = part.value; break;
+                        case 'month': month = part.value; break;
+                        case 'year': year = part.value; break;
+                        case 'hour': hour = part.value; break;
+                        case 'minute': minute = part.value; break;
+                        case 'second': second = part.value; break;
+                    }
+                }
+                
+                brasiliaTime.innerHTML = `<i class="fas fa-clock"></i> ${day}/${month}/${year} ${hour}:${minute}:${second}`;
+            }
+            
+            // Atualizar o horário a cada segundo
+            setInterval(updateBrasiliaTime, 1000);
+            updateBrasiliaTime();
+            
+            // Carregar dados do JSONBin
+            async function loadData() {
+                try {
+                    const response = await fetch(JSONBIN_URL, {
+                        headers: {
+                            'X-Master-Key': JSONBIN_API_KEY
+                        }
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Erro ao carregar dados');
+                    }
+                    
+                    const data = await response.json();
+                    products = data.record.products || [];
+                    const footerContent = data.record.footer || 'Site criado por otávioww1';
+                    
+                    footerText.textContent = footerContent;
+                    editFooterInput.value = footerContent;
+                    
+                    displayProducts();
+                    if (editorPanel.style.display === 'block') {
+                        displayProductsInEditor();
+                    }
+                } catch (error) {
+                    console.error('Erro ao carregar dados:', error);
+                    productsContainer.innerHTML = '<p>Erro ao carregar produtos. Recarregue a página.</p>';
+                }
+            }
+            
+            // Salvar dados no JSONBin
+            async function saveData() {
+                try {
+                    const dataToSave = {
+                        products: products,
+                        footer: footerText.textContent
+                    };
+                    
+                    const response = await fetch(JSONBIN_URL, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Master-Key': JSONBIN_API_KEY
+                        },
+                        body: JSON.stringify(dataToSave)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Erro ao salvar dados');
+                    }
+                    
+                    console.log('Dados salvos com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao salvar dados:', error);
+                    alert('Erro ao salvar dados. Tente novamente.');
+                }
+            }
+            
+            // Exibir produtos
+            function displayProducts() {
+                productsContainer.innerHTML = '';
+                
+                if (products.length === 0) {
+                    productsContainer.innerHTML = '<p>Nenhum produto cadastrado ainda.</p>';
+                    return;
+                }
+                
+                products.forEach((product, index) => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <img src="${product.image}" alt="${product.title}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">${product.title}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-contact">
+                                <p>Pedir por WhatsApp:</p>
+                                <p>+55 82 9672-5101</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Adicionar evento de clique para abrir o modal
+                    productCard.addEventListener('click', () => {
+                        openProductModal(product);
+                    });
+                    
+                    productsContainer.appendChild(productCard);
+                });
+            }
+            
+            // Exibir produtos no editor
+            function displayProductsInEditor() {
+                editorProductsList.innerHTML = '<h3>Gerenciar Produtos Existentes</h3>';
+                
+                if (products.length === 0) {
+                    editorProductsList.innerHTML += '<p>Nenhum produto cadastrado ainda.</p>';
+                    return;
+                }
+                
+                products.forEach((product, index) => {
+                    const productItem = document.createElement('div');
+                    productItem.className = 'product-item';
+                    productItem.innerHTML = `
+                        <img src="${product.image}" alt="${product.title}">
+                        <div class="product-item-details">
+                            <h4>${product.title}</h4>
+                            <p>${product.description}</p>
+                        </div>
+                        <div class="product-item-actions">
+                            <button class="btn btn-edit" onclick="editProduct(${index})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteProduct(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    editorProductsList.appendChild(productItem);
+                });
+            }
+            
+            // Abrir modal do produto
+            function openProductModal(product) {
+                modalProductTitle.textContent = product.title;
+                modalProductImage.src = product.image;
+                modalProductDescription.textContent = product.description;
+                productModal.style.display = 'flex';
+            }
+            
+            // Fechar modal
+            window.closeModal = function() {
+                productModal.style.display = 'none';
+            };
+            
+            // Fechar modal ao clicar fora
+            productModal.addEventListener('click', function(e) {
+                if (e.target === productModal) {
+                    closeModal();
+                }
+            });
+            
+            // Scroll para o topo
+            window.scrollToTop = function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            
+            // Toggle editor login
+            editorBtn.addEventListener('click', function() {
+                editorLogin.style.display = editorLogin.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Tentativa de login
+            loginBtn.addEventListener('click', function() {
+                if (editorPassword.value === EDITOR_PASSWORD) {
+                    editorPanel.style.display = 'block';
+                    editorLogin.style.display = 'none';
+                    displayProductsInEditor();
+                } else {
+                    alert('Senha incorreta!');
+                }
+            });
+            
+            // Upload de imagem
+            imageUpload.addEventListener('click', function() {
+                productImage.click();
+            });
+            
+            // Arrastar e soltar imagem
+            imageUpload.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--primary)';
+                this.style.backgroundColor = '#f0f0f0';
+            });
+            
+            imageUpload.addEventListener('dragleave', function() {
+                this.style.borderColor = '#ddd';
+                this.style.backgroundColor = 'transparent';
+            });
+            
+            imageUpload.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.borderColor = '#ddd';
+                this.style.backgroundColor = 'transparent';
+                
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    handleImageUpload(file);
+                } else {
+                    alert('Por favor, selecione um arquivo de imagem válido.');
+                }
+            });
+            
+            productImage.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    handleImageUpload(file);
+                }
+            });
+            
+            function handleImageUpload(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('image-preview').innerHTML = `
+                        <img src="${event.target.result}" style="max-width: 200px; margin-top: 10px; border-radius: 4px;">
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            // Adicionar produto
+            addProductBtn.addEventListener('click', async function() {
+                const title = document.getElementById('product-title').value;
+                const description = document.getElementById('product-description').value;
+                const imagePreview = document.querySelector('#image-preview img');
+                
+                if (!title || !description || !imagePreview) {
+                    alert('Preencha todos os campos e faça o upload de uma imagem!');
+                    return;
+                }
+                
+                const newProduct = {
+                    title,
+                    description,
+                    image: imagePreview.src
+                };
+                
+                products.push(newProduct);
+                
+                // Salvar no JSONBin
+                await saveData();
+                
+                displayProducts();
+                displayProductsInEditor();
+                
+                // Limpar formulário
+                document.getElementById('product-title').value = '';
+                document.getElementById('product-description').value = '';
+                document.getElementById('image-preview').innerHTML = '';
+            });
+            
+            // Atualizar rodapé
+            updateFooterBtn.addEventListener('click', async function() {
+                const newText = editFooterInput.value;
+                footerText.textContent = newText;
+                
+                // Salvar no JSONBin
+                await saveData();
+                
+                alert('Rodapé atualizado com sucesso!');
+            });
+            
+            // Funções globais para editar e excluir produtos
+            window.editProduct = async function(index) {
+                const product = products[index];
+                document.getElementById('product-title').value = product.title;
+                document.getElementById('product-description').value = product.description;
+                document.getElementById('image-preview').innerHTML = `
+                    <img src="${product.image}" style="max-width: 200px; margin-top: 10px; border-radius: 4px;">
+                `;
+                
+                // Remover o produto para readicionar depois
+                products.splice(index, 1);
+                
+                // Salvar no JSONBin
+                await saveData();
+                
+                displayProducts();
+                displayProductsInEditor();
+            };
+            
+            window.deleteProduct = async function(index) {
+                if (confirm('Tem certeza que deseja excluir este produto?')) {
+                    products.splice(index, 1);
+                    
+                    // Salvar no JSONBin
+                    await saveData();
+                    
+                    displayProducts();
+                    displayProductsInEditor();
+                }
+            };
+            
+            // Inicializar carregamento de dados
+            loadData();
+        });
+    </script>
+</body>
+</html>
